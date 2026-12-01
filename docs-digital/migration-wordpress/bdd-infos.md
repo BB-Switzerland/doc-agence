@@ -1,54 +1,53 @@
 ---
-sidebar_position: 2
+sidebar_position: 5
+sidebar_label: 4. Copier les infos de la base
 ---
 
-# Copier les informations de la BDD
+# Copier les informations de la base de destination
 
-Une fois la sauvegarde de la base de données effectuée, il est temps d'extraire les informations de connexion à la base de données depuis le fichier `wp-config.php`. Ces informations vous seront nécessaires pour configurer la base de données lors de la migration du site sur le serveur de production.
+À l'étape suivante, l'installeur Duplicator vous demandera **dans quelle base de données** installer le site. On récupère ici les accès de cette base, dans le `wp-config.php` du site de **destination** :
 
-### 1. Accéder au menu FTP/SSH  
-Depuis la page où vous avez lancé le téléchargement de la sauvegarde de la base de données, regardez à gauche dans le menu et cliquez sur l'option **FTP/SSH**. Ensuite, cliquez sur le bouton **Web FTP** pour ouvrir l'interface FTP.  
+- **Cas A, nouveau site** : le `wp-config.php` du WordPress vierge que vous venez d'installer ;
+- **Cas B, remplacement** : le `wp-config.php` du site actuellement en ligne sur le domaine.
+
+:::danger Pas celles du site d'origine
+L'installeur écrase la base que vous lui indiquez. Avec les accès du site d'origine, c'est le site que vous copiez qui serait écrasé.
+:::
+
+### 1. Accéder au menu FTP/SSH
+Dans Infomaniak, ouvrez l'hébergement du site de **destination**, puis cliquez sur **FTP/SSH** dans le menu de gauche. Cliquez ensuite sur **Web FTP**.
 
 ![Web FTP](./img/wp_config_php_1.png)
 
-### 2. Connexion au serveur FTP  
-Dans la fenêtre qui s'ouvre, cliquez sur le bouton **Connexion** pour établir la connexion avec le serveur FTP.  
+### 2. Se connecter au serveur FTP
+Dans la fenêtre qui s'ouvre, cliquez sur le bouton **Connexion**.
 
 ![Connexion au serveur FTP](./img/wp_config_php_2.png)
 
-### 3. Naviguer dans les dossiers  
-Une fois connecté, naviguez dans le dossier **sites**, puis dans le dossier du site que vous souhaitez migrer.  
+### 3. Ouvrir le dossier du site de destination
+Ouvrez le dossier **sites**, puis celui du site de **destination** (ex : `sakuralab.ch`).
 
 ![Naviguer dans le dossier](./img/wp_config_php_3.png)
 
-### 4. Trouver le fichier `wp-config.php`  
-Dans le dossier racine de votre site, cherchez le fichier **wp-config.php**. Double-cliquez dessus pour ouvrir son contenu.  
+### 4. Ouvrir `wp-config.php`
+À la racine du site, double-cliquez sur **wp-config.php**.
 
 ![Fichier wp-config.php](./img/wp_config_php_4.png)
 
-### 5. Copier les informations de connexion  
-Dans le fichier `wp-config.php`, localisez les informations suivantes concernant la base de données :
-
-![Fichier wp-config.php](./img/wp_config_php_5.png)
-
-Ces informations sont essentielles pour connecter votre site à la base de données lors de la migration.
+### 5. Copier les 4 informations
 
 ```php
-// ** MySQL settings - You can get this info from your web host ** //
-/** The name of the database for WordPress */
-define('DB_NAME', 'nom_de_votre_base_de_donnees');
-
-/** MySQL database username */
-define('DB_USER', 'votre_utilisateur_bdd');
-
-/** MySQL database password */
-define('DB_PASSWORD', 'votre_mot_de_passe_bdd');
-
-/** MySQL hostname */
-define('DB_HOST', 'votre_hote_bdd');
+define('DB_NAME', 'nom_de_la_base');
+define('DB_USER', 'utilisateur');
+define('DB_PASSWORD', 'mot_de_passe');
+define('DB_HOST', 'hote');
 ```
 
-6. **Conserver les informations de connexion**
-Gardez ces informations à portée de main, par exemple dans une note, car elles seront nécessaires plus tard dans le processus de migration.
+| Ligne | Ce que c'est |
+|---|---|
+| `DB_HOST` | Le serveur de la base |
+| `DB_NAME` | Le nom de la base, celle que vous viderez à l'étape suivante |
+| `DB_USER` | L'utilisateur |
+| `DB_PASSWORD` | Son mot de passe |
 
-![Fichier wp-config.php](./img/wp_config_php_6.png)
+Fermez **sans enregistrer** le fichier. Gardez ces informations dans votre gestionnaire de mots de passe le temps de la migration.

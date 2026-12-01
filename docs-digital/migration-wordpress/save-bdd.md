@@ -1,10 +1,15 @@
 ---
-sidebar_position: 1
+sidebar_position: 2
+sidebar_label: 1. Sauvegarder
 ---
 
 # Créer une sauvegarde
 
-Avant de procéder à la mise en ligne de votre site, il est important de créer une sauvegarde de la base de données du site afin d'éviter toute perte d'information. Cela permet de restaurer votre site à son état actuel en cas de problème lors de la migration.
+Avant de procéder à la mise en ligne de votre site, il est important de créer une sauvegarde de la base de données du site **d'origine** afin d'éviter toute perte d'information. Cela permet de restaurer votre site à son état actuel en cas de problème lors de la migration.
+
+:::warning Vous remplacez un site existant (cas B) ?
+Refaites la même sauvegarde pour le site de **destination** : sa base sera vidée, c'est votre seul retour en arrière. Voir [les deux cas](./vue-ensemble.md#quel-est-votre-cas-).
+:::
 
 ### 1. Connexion à Infomaniak 
    Rendez-vous sur [https://manager.infomaniak.com/](https://manager.infomaniak.com/) et connectez-vous à votre compte Infomaniak.  

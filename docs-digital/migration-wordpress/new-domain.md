@@ -1,10 +1,14 @@
 ---
 sidebar_position: 4
+sidebar_label: 3. Préparer la destination
 ---
 
-# Créer un nouveau site
+# Préparer le site de destination
 
-Cette documentation explique les étapes à suivre pour commander un nouvel hébergement sur Infomaniak afin de mettre en production un site web que vous souhaitez migrer.
+L'installeur Duplicator a besoin d'une base de données à remplir. Il faut donc un WordPress sur le domaine de destination :
+
+- **Cas A, nouveau site** : rien n'existe encore. Suivez cette page pour commander l'hébergement et installer un **WordPress vierge**. On s'en sert uniquement pour sa base de données : elle sera vidée, puis remplie avec le site copié.
+- **Cas B, remplacement** : un site WordPress est déjà en ligne. Ne créez rien : vérifiez que sa base est [sauvegardée](./save-bdd.md), puis passez à [l'étape 4](./bdd-infos.md).
 
 :::info[Différence entre un domaine de production et un domaine de développement]
 
@@ -54,8 +58,11 @@ Pour cela, il est nécessaire de disposer d'un hébergement et d'un domaine pour
 
    Une fois toutes les options sélectionnées, passez à la validation et au paiement de votre commande. Vous recevrez ensuite les informations nécessaires pour accéder à votre hébergement.
 
-## 2. Creer un site wordpress avec l'admin d'infomaniak
- > ajouter texte et captures d'écrant ici
+## 2. Créer un WordPress vierge avec l'admin d'Infomaniak
 
-## 3. Déploiement du site sur le nouveau hébergement
-Une fois l’hébergement configuré et le nouveau site worppress installer, vous pouvez migrer votre site web en utilisant l'outil FTP d'Infomaniak.
+Inutile de le personnaliser : son contenu sera remplacé.
+
+ > *(Texte et captures d'écran à ajouter ici)*
+
+## 3. Étape suivante
+Une fois le WordPress vierge installé, [copiez les informations de sa base de données](./bdd-infos.md).

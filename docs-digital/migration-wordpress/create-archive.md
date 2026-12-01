@@ -1,8 +1,11 @@
 ---
 sidebar_position: 3
+sidebar_label: 2. Créer le paquet
 ---
 
 # Création du paquet de migration
+
+Tout se passe ici sur le site **d'origine**, celui à copier.
 
 L'outil **Duplicator** est un plugin WordPress permettant de créer une copie complète de votre site, incluant la base de données et tous les fichiers nécessaires à sa mise en ligne sur un nouveau serveur. Cette étape vous guidera dans l'installation du plugin Duplicator et la création du paquet de migration.
 

@@ -1,14 +1,15 @@
 ---
-sidebar_position: 5
+sidebar_position: 6
+sidebar_label: 5. Installer
 ---
 
-# Migration
+# Installer le site sur la destination
 
-Ce guide décrit les étapes nécessaires pour migrer votre site WordPress vers un nouveau domaine en utilisant le service FTP d'Infomaniak
+Ce guide décrit les étapes nécessaires pour installer la copie de votre site sur la destination en utilisant le service FTP d'Infomaniak
 
 ### 1. Accéder au menu FTP/SSH
 
-Rendez-vous sur le domaine du site pour la mise en ligne (utilisez le nouveau domaine que vous avez créé à l'étape précédente).
+Tout se passe ici sur le site de **destination**, nouveau (cas A) ou existant (cas B).
 
 1. Une fois connecté, cliquez sur **Web & Domaines** dans la barre de navigation à gauche.  
 
@@ -43,10 +44,10 @@ Une fois connecté, naviguez dans le dossier **sites**.
 
 ### 4. Déplacer les Fichiers Générés par Duplicator
 
-1. Dans ce dossier, recherchez le dossier du nouveau site (ex : **sakuralab**).  
+1. Dans ce dossier, recherchez le dossier du site de destination (ex : **sakuralab**).  
    > *(Capture d'écran à ajouter ici)*
 
-2. Renommez temporairement ce dossier en **old_nom_de_votre_dossier** (ex : **old_sakuralab**).  
+2. Renommez temporairement ce dossier en **old_nom_de_votre_dossier** (ex : **old_sakuralab**). Dans le cas B, c'est la copie de secours des fichiers du site existant, `wp-config.php` compris.  
    > *(Capture d'écran à ajouter ici)*
 
 3. Créez un nouveau dossier avec exactement le même nom que celui que vous venez de renommer (ex : **sakuralab**).  
@@ -57,13 +58,20 @@ Une fois connecté, naviguez dans le dossier **sites**.
    - **installer.php**  
    > *(Capture d'écran à ajouter ici)*
 
-### 5. Vider la base de données
+### 5. Vider la base de données de destination
 
 :::info **Avant de lancer l'installation...**  
-Lorsque vous avez créé votre nouveau site WordPress, une base de données a également été créée. Pour que l'installation se déroule correctement, vous devez d'abord vider cette base de données afin que l'installateur généré par Duplicator puisse la remplir avec les informations du site à migrer.
+L'installeur va remplir la base de destination avec le contenu du site d'origine. Il faut donc la vider d'abord :
+
+- **Cas A** : c'est la base du WordPress vierge, il n'y a rien à perdre ;
+- **Cas B** : c'est la base du site existant, son contenu sera perdu.
 :::
 
-1. Connectez-vous à **phpMyAdmin** pour accéder à la base de données de votre nouveau site.
+:::danger Vérifiez avant de vider
+Le nom de la base doit être exactement le `DB_NAME` copié à [l'étape 4](./bdd-infos.md). Dans le cas B, sa [sauvegarde](./save-bdd.md) doit être téléchargée.
+:::
+
+1. Connectez-vous à **phpMyAdmin** pour accéder à la base de données du site de destination.
 
 2. Supprimez toutes les tables ou videz-les.  
    >*(Vérifiez avec Charles pour la méthode exacte à utiliser.)*
@@ -72,6 +80,8 @@ Lorsque vous avez créé votre nouveau site WordPress, une base de données a é
 
 Ouvrez votre navigateur et entrez l'adresse du nouveau site web en ajoutant **/installer.php** à la fin de l'URL. Par exemple :  
 `sakuralab.ch/installer.php`
+
+Quand l'installeur demande la base de données, saisissez les 4 informations copiées à [l'étape 4](./bdd-infos.md) : `DB_HOST`, `DB_NAME`, `DB_USER` et `DB_PASSWORD`.
 
 > *(Ajoutez des étapes et captures d'écran ici pour guider l'utilisateur à travers l'installation.)*
 
