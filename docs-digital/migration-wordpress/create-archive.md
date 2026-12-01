@@ -87,3 +87,30 @@ Avant d'enregistrer les modifications, assurez-vous d'être prêt à lancer imm�
    - Cliquez simplement sur le bouton **Télécharger les deux fichiers** pour récupérer les fichiers.
 
    ![Téléchargement des fichiers](./img/duplicator_6.png)
+
+
+### L'archive ne se télécharge pas ?
+
+L'installeur se télécharge, mais l'archive apparaît en erreur dans les téléchargements du navigateur (fichier introuvable, indisponible ou échec). Le paquet est peut-être intact : inutile de le recréer tout de suite.
+
+1. **Réessayez l'archive seule :** dans **Duplicator > Sauvegardes**, cliquez sur **Download**, puis sur **Archive**. Récupérez aussi l'**Installeur** s'il vous manque.
+
+   <img src={require('./img/duplicator_download_menu.png').default} alt="Menu Download de Duplicator : Both Files, Installeur et Archive" width="600" />
+
+2. **Toujours en erreur ? Passez par le FTP :** connectez-vous au FTP du site **à migrer** (la connexion est expliquée dans [Migration](./migration-install.md)), puis ouvrez :
+
+   ```
+   sites/nom-du-site/wp-content/duplicator-backups
+   ```
+
+   Téléchargez le fichier d'archive (`.daf` ou `.zip`) dont le nom et la date correspondent à votre sauvegarde. Pour une archive de plusieurs Go, préférez un client FTP comme FileZilla au Web FTP.
+
+3. **Vérifiez la taille :** elle doit correspondre à la colonne **Taille** de Duplicator. Si elle est plus petite, le téléchargement a été coupé.
+
+:::warning Ne renommez pas l'archive
+L'installeur cherche l'archive par son nom d'origine.
+:::
+
+:::tip Le dossier n'existe pas ?
+L'emplacement exact est affiché à la création d'une sauvegarde, dans **Stockage**, colonne **Emplacement**.
+:::
