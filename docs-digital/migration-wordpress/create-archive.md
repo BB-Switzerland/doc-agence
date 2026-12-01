@@ -100,10 +100,10 @@ L'installeur se télécharge, mais l'archive apparaît en erreur dans les télé
 2. **Toujours en erreur ? Passez par le FTP :** connectez-vous au FTP du site **à migrer** (la connexion est expliquée dans [Migration](./migration-install.md)), puis ouvrez :
 
    ```
-   sites/nom-du-site/wp-content/duplicator-backups
+   sites/nom-du-site/wp-content/backups-dup-lite
    ```
 
-   Téléchargez le fichier d'archive (`.daf` ou `.zip`) dont le nom et la date correspondent à votre sauvegarde. Pour une archive de plusieurs Go, préférez un client FTP comme FileZilla au Web FTP.
+   Téléchargez le fichier `.zip` dont le nom et la date correspondent à votre sauvegarde. Pour une archive de plusieurs Go, préférez un client FTP comme FileZilla au Web FTP.
 
 3. **Vérifiez la taille :** elle doit correspondre à la colonne **Taille** de Duplicator. Si elle est plus petite, le téléchargement a été coupé.
 
