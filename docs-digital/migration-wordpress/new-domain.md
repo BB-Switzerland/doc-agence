@@ -62,7 +62,47 @@ Pour cela, il est nécessaire de disposer d'un hébergement et d'un domaine pour
 
 Inutile de le personnaliser : son contenu sera remplacé.
 
- > *(Texte et captures d'écran à ajouter ici)*
+Les numéros correspondent aux pastilles des captures (interface en anglais).
+
+1. Dans le Manager Infomaniak, ouvrez la liste de vos hébergements.
+2. Cliquez sur l'hébergement de **destination**.
+3. Cliquez sur **Ajouter un site**.
+
+    <img src={require('./img/infomaniak_wp_1.png').default} alt="Bouton Ajouter un site" width="650" />
+
+4. Choisissez **WordPress**.
+5. Cliquez sur **Suivant**.
+
+    <img src={require('./img/infomaniak_wp_2.png').default} alt="Choix de WordPress" width="650" />
+
+6. Choisissez d'utiliser un domaine existant, ou commandez-en un.
+7. Sélectionnez le domaine de **destination** (ex : `sakuralab.ch`).
+8. Cliquez sur **Suivant**.
+
+    <img src={require('./img/infomaniak_wp_3.png').default} alt="Choix du domaine" width="650" />
+
+9. Patientez pendant la création du site.
+
+    <img src={require('./img/infomaniak_wp_4.png').default} alt="Création du site en cours" width="650" />
+
+10. Créez le compte administrateur WordPress. Il est provisoire : après la migration, ce sont les comptes du site copié qui fonctionnent.
+11. Cliquez sur **Suivant**.
+
+    <img src={require('./img/infomaniak_wp_5.png').default} alt="Compte administrateur WordPress" width="650" />
+
+12. Remplissez les informations du site : elles seront remplacées.
+13. Cliquez sur **Suivant**.
+
+    <img src={require('./img/infomaniak_wp_6.png').default} alt="Informations du site" width="650" />
+
+14. Choisissez n'importe quel thème : il sera remplacé.
+15. Cliquez sur **Suivant**.
+
+    <img src={require('./img/infomaniak_wp_7.png').default} alt="Choix du thème" width="650" />
+
+16. Confirmez l'installation sur la page de résumé.
+
+*Captures : [FAQ Infomaniak 1931](https://www.infomaniak.com/fr/support/faq/1931/installer-rapidement-wordpress-desinstaller).*
 
 ## 3. Étape suivante
 Une fois le WordPress vierge installé, [copiez les informations de sa base de données](./bdd-infos.md).
