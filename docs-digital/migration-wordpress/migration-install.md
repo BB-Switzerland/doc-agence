@@ -19,11 +19,11 @@ Tout se passe ici sur le site de **destination**, nouveau (cas A) ou existant (c
 
 2. Dans le menu qui apparaît, sélectionnez **Site Web**.  
 
-   > *(Capture d'écran à ajouter ici)*
+   ![Menu Site Web](./img/save_bdd_3.png)
 
 3. Recherchez votre site dans la liste et cliquez dessus pour accéder à sa gestion. 
  
-   > *(Capture d'écran à ajouter ici)*
+   ![Recherche et sélection du site](./img/save_bdd_4.png)
 
 4. Dans la fenêtre qui s'ouvre, cliquez sur le bouton `<` pour afficher le menu principal de l'application.  
 
@@ -41,8 +41,9 @@ Dans la fenêtre qui s'ouvre, cliquez sur le bouton **Connexion** pour établir 
 
 ### 3. Naviguer dans les dossiers
 
-Une fois connecté, naviguez dans le dossier **sites**.  
-> *(Capture d'écran à ajouter ici)*
+Une fois connecté, double-cliquez sur le dossier **sites**.
+
+<MigrationScreen scene="ftp-sites" />
 
 ### 4. Déplacer les Fichiers Générés par Duplicator
 

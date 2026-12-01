@@ -322,6 +322,8 @@ const FTP_URL = "manager.infomaniak.com/ftp";
 const PMA_URL = "mysql.infomaniak.com (phpMyAdmin)";
 
 const SCENES = {
+  "ftp-sites": ["Web FTP : ouvrir le dossier sites à la racine", FTP_URL,
+    <Ftp path="/" tree="" rows={[row("backups"), row("ik-logs"), row("sites", { on: true, mark: 1 }), row("stats"), row("tmp"), row("web")]} />],
   "ftp-find": ["Web FTP : le dossier sakuralab dans sites", FTP_URL,
     <Ftp path="/sites" rows={[...other, row("sakuralab", { on: true, mark: 1 })]} />],
   "ftp-rename": ["Web FTP : renommer sakuralab en old_sakuralab avec le crayon", FTP_URL,
