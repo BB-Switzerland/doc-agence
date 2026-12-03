@@ -61,7 +61,7 @@ Une fois connecté, double-cliquez sur le dossier **sites**.
 
 4. Dans ce nouveau dossier, déplacez les deux fichiers générés par Duplicator :
    - **qqch_nom_du_site_qqch_archive.zip**
-   - **installer.php**
+   - **installer.php**, ou un nom plus long qui se termine par `_installer.php` (ex : `20261203_sakuralab_…_installer.php`)
 
    <MigrationScreen scene="ftp-upload" />
 
@@ -92,6 +92,13 @@ Le nom de la base doit être exactement le `DB_NAME` copié à [l'étape 4](./bd
 
 Ouvrez votre navigateur et entrez l'adresse du nouveau site web en ajoutant **/installer.php** à la fin de l'URL. Par exemple :  
 `sakuralab.ch/installer.php`
+
+:::tip L'installeur porte parfois un nom long
+Si le fichier ne s'appelle pas `installer.php`, mettez son nom exact à la place, par exemple :
+`sakuralab.ch/20261203_sakuralab_a1b2c3d4e5f6a7b8c9d0_20261203154757_installer.php`
+
+Copiez-le depuis le Web FTP plutôt que de le retaper : la moindre erreur donne une page introuvable.
+:::
 
 Quand l'installeur demande la base de données, saisissez les 4 informations copiées à [l'étape 4](./bdd-infos.md) : `DB_HOST`, `DB_NAME`, `DB_USER` et `DB_PASSWORD`.
 
